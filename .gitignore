@@ -1,6 +1,11 @@
+-bak/
+*.bak
+.env
+*.vsix
+
 .DS_Store
 out/**
 todo
 node_modules
-dist/**
+dist/
 .nyc_output

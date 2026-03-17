@@ -1,4 +1,4 @@
-# markdown-formatter
+# office-formatter
 
 [中文文档](./README_CN.md)
 
@@ -10,7 +10,7 @@ This is a tool to improve the writing efficiency of markdown, not only provides 
 
 After the installation is complete, you may need to restart your vscode.
 
-In any `markdown` standard file with a `.md` suffix, you can use `shift+option+f`(Macos) or `ctrl+shift+f`(window) to quickly format the code. 
+In any `markdown` standard file with a `.md` suffix, you can use `shift+option+f`(Macos) or `ctrl+shift+f`(window) to quickly format the code.
 
 ![example.gif](https://raw.githubusercontent.com/sumnow/markdown-formatter/master/images/example.gif)
 
@@ -20,7 +20,7 @@ In any `markdown` standard file with a `.md` suffix, you can use `shift+option+f
 
 ### Ignore file format
 
-If you want to ignore the current file ( not to be formatted ), you can insert below the code before  or after the article
+If you want to ignore the current file ( not to be formatted ), you can insert below the code before or after the article
 
 ```code
 <!-- /* md-file-format-disable */ -->
@@ -43,25 +43,25 @@ If you want to ignore the current file ( not to be formatted ), you can insert b
 
 #### import image
 
-Typing `img` 
+Typing `img`
 
 ![img](./images/example-img.gif)
 
 #### import table
 
-Typing `tab` 
+Typing `tab`
 
 ![img](./images/example-tab.gif)
 
 #### import code
 
-Typing `js` , `html` , `css` , `python` , `go` , `java` , or `code` 
+Typing `js` , `html` , `css` , `python` , `go` , `java` , or `code`
 
 ![img](./images/example-code.gif)
 
 #### import list
 
-Typing `ul` or `ol` 
+Typing `ul` or `ol`
 
 ![img](./images/example-list.gif)
 
@@ -69,19 +69,19 @@ Typing `ul` or `ol`
 
 #### symbols
 
-* For `，,。;；！、？：` add a space after these symbols; 
-* `，：；！“”‘’（）？。` , unify it as a half-width character(Optional); 
-* `.!?` add a space after these symbols, if before uppercase letters or chinese; 
-* Supports converting Chinese symbols into full-width symbols according to context, or converting English into half-width symbols; 
-* a space before and after the back-quote, which wrapped by back-quote will not be formatted; 
+- For `，,。;；！、？：` add a space after these symbols;
+- `，：；！“”‘’（）？。` , unify it as a half-width character(Optional);
+- `.!?` add a space after these symbols, if before uppercase letters or chinese;
+- Supports converting Chinese symbols into full-width symbols according to context, or converting English into half-width symbols;
+- a space before and after the back-quote, which wrapped by back-quote will not be formatted;
 
 #### line
 
-* Empty a line for the title; 
-* Empty a line for the code block; 
-* The table is aligned automatically; 
-* Empty a line for the link block; 
-* erase duplicated line; 
+- Empty a line for the title;
+- Empty a line for the code block;
+- The table is aligned automatically;
+- Empty a line for the link block;
+- erase duplicated line;
 
 #### table
 
@@ -91,20 +91,17 @@ Typing `ul` or `ol`
 
 ##### unordered list
 
-``` markdown
-
-* TITLE
-  + Title
+```markdown
+- TITLE
+  - Title
     - title
-
 ```
 
 ![alt](./images/example-list_format.gif)
 
-
 #### code
 
-Format the code, by `js-beautify` tool, currently only the `javascript` , `html` and `css` language; 
+Format the code, by `js-beautify` tool, currently only the `javascript` , `html` and `css` language;
 
 ##### code block
 
@@ -129,14 +126,13 @@ The default is not formatted. If `codeAreaToBlock` is any language name, such as
 
 **Tips: Empty lines in the code area cannot exceed one line.**
 
-
 ## Config
 
 ```js
 {
   // 是否启用格式化
   "markdownFormatter.enable": true,
-  // 将配置里的全角符号转化为半角符号, 例如 `，：；！“”‘’（）？。` 
+  // 将配置里的全角符号转化为半角符号, 例如 `，：；！“”‘’（）？。`
   // 当设置为 '_' 或者 '' 的时候, 不转换符号
   // 当设置为 'auto' 的时候, 自动根据上下文转换符号
   "markdownFormatter.fullWidthTurnHalfWidth": "auto",
@@ -151,7 +147,7 @@ The default is not formatted. If `codeAreaToBlock` is any language name, such as
   // {}: beautifyjs的配置设置
   // 配置 `js-beautify` , 可以参考[这里](https://github.com/beautify-web/js-beautify)
   "markdownFormatter.formatOpt": {},
-  // 格式化无序列表的符号 
+  // 格式化无序列表的符号
   "markdownFormatter.formatULSymbol": true,
   // * > + > -
   "markdownFormatter.formatULSymbolOpt": {'tag': ["*", "+", "-"]},
@@ -198,89 +194,26 @@ You can refer to my configuration:
   "editor.formatOnSave": false,
   // show space
   "editor.renderWhitespace": "all",
-  // 
+  //
   "editor.quickSuggestions": {
     "other": true,
     "comments": true,
     "strings": true
   },
-  // 
+  //
   "editor.snippetSuggestions": "top",
   "editor.tabCompletion": "on",
-  // 
+  //
   "editor.acceptSuggestionOnEnter": "on",
-  // 
+  //
   "editor.defaultFormatter": "mervin.markdown-formatter"
 }
 ```
 
+# notes
 
-## Software version and development environment
+> forked from https://github.com/sumnow/markdown-formatter
 
-#### develop version
+# License
 
-VSCode version 1.29.1 (macOS Mojave)
-
-#### test version
-
-VSCode version 1.33.1 (macOS Mojave)
-
-## Contact
-
-If you have any ideas, please contact me.
-
-If you know how to format other languages using front-end libraries, please let me know.
-
-email: mydiamervin@gmail.com  or [here](https://github.com/sumnow/markdown-formatter/issues)
-
-
-## Gratitude
-
-Thank you for helping me improve this tool.
-
-* [whidy](https://github.com/whidy)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/41)
-* [jackfirth](https://github.com/jackfirth)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/35)
-* [fruh](https://github.com/fruh)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/36)
-* [ddejohn](https://github.com/ddejohn)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/35)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/31)
-* [vio1etus](https://github.com/vio1etus)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/29)
-* [zybieku](https://github.com/zybieku)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/27)
-* [rowild](https://github.com/rowild)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/24)
-* [tifDev](https://github.com/tifDev)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/28)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/23)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/22)
-* [lartpang](https://github.com/lartpang)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/18)
-* [lancerXXXX](https://github.com/lancerXXXX)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/20)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/16)
-* [rgeorgiev583](https://github.com/rgeorgiev583)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/14)
-* [Ardeshir81](https://github.com/Ardeshir81)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/13)
-* [busyrat](https://github.com/busyrat) 
-  + Feature(https://github.com/sumnow/markdown-formatter/issues/10)
-* [lartpang](https://github.com/lartpang) 
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/15)
-  + Feature(https://github.com/sumnow/markdown-formatter/issues/11)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/9)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/8)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/7)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/6)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/5)
-* [iostalks](https://github.com/iostalks)
-  + Feature(https://github.com/sumnow/markdown-formatter/issues/3)
-* [zhuoyan](https://github.com/zhuoyan)
-  + Bug(https://github.com/sumnow/markdown-formatter/issues/1)
-
-
-> Sorting only according to the time of the question
-
+[MIT](https://choosealicense.com/licenses/mit/)
